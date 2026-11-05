@@ -1,0 +1,88 @@
+# Part of the APK.audio project — http://APK.audio — made by Anthony Kuzub
+# MIT Licence. Free, for everyone, for ever. Full text in LICENSE at the root.
+#
+# Worker-VOICE_SYNTH — Piper text-to-speech, answering jobs on the bus.
+#     docker compose -f 'PODS/POD.workers/Docker/docker-compose.yml' up -d --build
+# Mountable on its own as well; it then lands in the same `workers` project:
+#     docker compose -f 'PODS/POD.THIN/Softapps/AUDIO/AUDIO.VoiceSynth/Docker/docker-compose.yml' up -d --build
+#
+# Publish JSON to APK.audio/System/Protocols/voice_synth/outgoing/job:
+#     {"job_id": "<yours>", "op": "voices"}
+#     {"job_id": "<yours>", "op": "speak", "text": "Hello.", "voice": "en_GB-cori-high"}
+#     (optional "length_scale", "sentence_silence", "speaker", "reader")
+# The answer, with the same job_id, on .../voice_synth/incoming/result. A spoken
+# WAV is never on the bus: the worker PUTs it to the Storage-Portal file store
+# (http://Storage-Portal/api/files/voice_synth/<job_id>.wav, in-network) and the
+# answer carries its url. Its self-description, retained, on .../voice_synth/incoming/api.
+#
+# NO PORT. The bus is the only door, which is the point of a worker.
+#
+# THE VOICES are NOT in the image. The ones config.ini [voice_synth] voices
+# names are fetched at first start into /voices, which is the named volume
+# apkaudio_voice-models — or a folder of your own, bound instead:
+#     APK_VOICE_MODELS=/path/to/voices docker compose -f … up -d
+# (e.g. the bench's youtube-editor/.tts/voices, which already holds the defaults).
+
+# ONE PROJECT FOR THE POD — every worker stack declares it, so a stack brought
+# up alone joins the pod rather than opening a project beside it.
+name: workers
+
+services:
+  voice-synth:
+    build:
+      # This repository; its own .dockerignore trims it to SRC/worker.
+      context: ".."
+      dockerfile: "Docker/Dockerfile"
+    image: worker-voice-synth:local
+    container_name: Worker-VOICE_SYNTH
+    restart: unless-stopped
+    labels:
+      audio.apk.purpose: "worker: speaks text posted as a job on voice_synth/outgoing/job with Piper and stores the WAV on the file store"
+    # Nothing to ask for: no port, no device, no raw socket. The image runs as
+    # an unprivileged user with no file capabilities.
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    read_only: true
+    # One loaded high-quality voice is ~120 MB resident (max_loaded_voices = 2).
+    mem_reservation: 256m
+    # The runner's health file: the only writable path of the read-only root
+    # besides /voices. A WAV is built in memory and PUT, never written here.
+    tmpfs:
+      - /tmp:size=16m
+    volumes:
+      - ${APK_VOICE_MODELS:-voice-models}:/voices
+    environment:
+      # THE POD incoming/api reports: every POD.workers service says POD.workers.
+      APK_POD: POD.workers
+      # THE BROKER BY NAME on Broker-Mosquitto's network, as every worker.
+      MQTT_HOST: ${APK_WORKER_MQTT_HOST:-broker}
+      MQTT_PORT: ${APK_WORKER_MQTT_PORT:-1883}
+      APK_MQTT_USERNAME: ${APK_MQTT_USERNAME:-}
+      APK_MQTT_PASSWORD: ${APK_MQTT_PASSWORD:-}
+      APK_NODE: ${APK_NODE:-}
+      APK_IMAGE_REV: ${APK_IMAGE_REV:-unstamped}
+    networks: [default, bus]
+    healthcheck:
+      # The Python runner's probe: the timestamp its telemetry tick writes into /tmp.
+      test: ["CMD", "apk-plugin-health"]
+      interval: 60s
+      start_interval: 5s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+volumes:
+  # The fetched Piper models (~115 MB each), kept across rebuilds.
+  voice-models:
+    name: apkaudio_voice-models
+
+# Every worker stack repeats this block verbatim; `include:` merges top-level
+# sections and an identical declaration is what makes that merge a no-op.
+networks:
+  default:
+    name: workers
+  # Broker-Mosquitto's network (project apk-audio). The broker is protected and
+  # brought up first (DockTor ensure_broker), so this exists before any worker.
+  bus:
+    external: true
+    name: apk-audio_default

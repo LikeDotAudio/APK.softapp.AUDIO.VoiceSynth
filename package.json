@@ -1,0 +1,11 @@
+{
+  "name": "audio-voice-synth",
+  "version": "0.1.0",
+  "type": "module",
+  "private": true,
+  "description": "Voice Synth — Piper text-to-speech on Worker-VOICE_SYNTH: type text, pick a voice, hear and download the WAV",
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "test:worker": "python3 -m unittest discover -s SRC/tests"
+  }
+}

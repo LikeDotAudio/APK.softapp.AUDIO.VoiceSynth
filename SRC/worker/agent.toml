@@ -1,0 +1,30 @@
+# Part of the APK.audio project — http://APK.audio — made by Anthony Kuzub
+# MIT Licence. Free, for everyone, for ever. Full text in LICENSE at the root.
+#
+# WHAT THIS AGENT IS, read by the Python runner at start
+# (`runner.main(..., manifest="agent.toml")` in apk_worker_voice_synth.py, read
+# beside config.ini). Docker/Dockerfile copies it into
+# /opt/apk/voice_synth/worker/ with config.ini.
+
+[agent]
+name = "voice_synth"
+kind = "worker"
+title = "Voice synth (Piper text-to-speech)"
+status = "live"
+summary = "Answers outgoing/job with incoming/result: op voices lists the Piper voices on the worker; op speak synthesizes the text, PUTs the WAV to the Storage-Portal file store and answers its url, under the job's own job_id."
+
+[telemetry]
+# GET /status and GET /telemetry on 127.0.0.1:8237 — `running` until the first
+# job is taken, `serving` after (a packet is one job the job lane actually
+# runs; a job refused `busy` is not counted). APK_TELEMETRY_PORT moves it; 0
+# turns it off.
+port = 8237
+
+[config]
+# Every key of config.ini's [voice_synth] that code reads: raise and enabled by
+# apk_plugin_runner, the rest by voice_job.settings. A key added there and not
+# here is counted in `unread_config_keys`.
+reads = ["raise", "enabled", "voices", "default_voice", "reader_voice", "voice_dir", "voice_url_format",
+         "fetch_on_start", "fetch_timeout_s", "max_loaded_voices", "max_job_bytes", "max_text_chars",
+         "length_scale", "sentence_silence", "length_scale_min", "length_scale_max", "sentence_silence_max",
+         "file_store_origin", "file_store_path", "max_wav_bytes", "put_timeout_s"]

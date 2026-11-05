@@ -1,0 +1,15 @@
+# Delivery — AUDIO.VoiceSynth
+
+How it is built, tested and shipped, and where it lands.
+
+← [Wiki home](../README.md)
+
+| Step | What happens | Automated? |
+|---|---|---|
+| Page | No build: plain HTML, a module script and the vendored SDK (`vendor/`, refreshed only by `.apk.scripts/vendor_contract_web.py` and `vendor_shared_web.py`). The Softapps tree is copied into **WEB.Frontend-Assets**; the page lands at `/APK:Softapps/AUDIO/AUDIO.VoiceSynth/index.html` (the root `.dockerignore` drops `SRC/**/*.py`, nginx 404s `.ini`). | Copy automatic on `up-stack.sh WEB.Frontend-Assets`. |
+| Worker image | `Docker/Dockerfile` → `worker-voice-synth:local`. Context is this repository (`.dockerignore` trims it to `SRC/worker`); the Python runner and `contracts/python` are cloned from APK.plugin.SDK `sdk-v2.0` (commit `8eb3857` checked); `piper-tts==1.8.0`, `onnxruntime==1.31.0`, `paho-mqtt==2.1.0` from PyPI on `python:3.12-slim-bookworm`. No voice in the image. | By hand. |
+| Voices | Fetched at first start into the volume `apkaudio_voice-models` (or `APK_VOICE_MODELS=<folder>` bound at `/voices`). | At start. |
+| Run | `docker compose -f PODS/POD.workers/Docker/docker-compose.yml up -d --build`, container `Worker-VOICE_SYNTH` in project `workers`. | By hand. |
+| Check | `npm test`; `python3 -m unittest discover -s SRC/tests`; the self-test (`outgoing/selftest` = `engaged`, then `outgoing/selftest_run` = `self`). | By hand. |
+| Publish | `git push` to <https://github.com/LikeDotAudio/APK.softapp.AUDIO.VoiceSynth>; `.apk.scripts/deploy_all.py` pushes every submodule. | By hand. |
+| Smoke | `.apk.scripts/smoke.py` checks HEAD is on origin ([SMOKE](../%F0%9F%A7%A9Manual%20and%20Artifacts/SMOKE.md)). | By hand. |

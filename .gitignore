@@ -1,0 +1,10 @@
+# Voice models are fetched at first start (config.ini voices), never committed:
+# each is ~60-120 MB.
+*.onnx
+*.onnx.json
+*.wav
+__pycache__/
+*.pyc
+.pytest_cache/
+node_modules/
+.venv/

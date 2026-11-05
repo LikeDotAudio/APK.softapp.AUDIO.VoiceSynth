@@ -1,0 +1,18 @@
+{
+  "id": "VoiceSynth",
+  "name": "Voice Synth",
+  "icon": "🎙️",
+  "group": "Pipeline",
+  "subGroup": "01 · Event",
+  "kind": "web",
+  "class": "execution",
+  "entry": "index.html",
+  "tech": "web",
+  "app": "APK:Softapps/AUDIO/AUDIO.VoiceSynth/index.html",
+  "description": "EVENT: VOICE SYNTH — type or paste text and hear it spoken by Piper on Worker-VOICE_SYNTH, in a voice of your choice (a second voice for «quoted» text), at your pace. The WAV is stored on the file store and plays and downloads from its url; nothing but the job and the answer crosses the bus.",
+  "autostart": false,
+  "requires": {
+    "workers": ["voice_synth"],
+    "services": ["broker"]
+  }
+}

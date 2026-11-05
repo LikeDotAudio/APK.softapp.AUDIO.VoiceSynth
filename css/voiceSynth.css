@@ -1,0 +1,68 @@
+/* Part of the APK.audio project — http://APK.audio — made by Anthony Kuzub */
+/* MIT Licence. Free, for everyone, for ever. Full text in LICENSE at the root. */
+/* The accent and the three state tones come from apk-tokens.css (--apk-*); the
+   shell's surface tokens (--bg-*, --text-*, --border-*) when framed in the OS. */
+:root {
+  color-scheme: dark;
+  --vs-bg: var(--bg-dark, #121212);
+  --vs-panel: var(--bg-panel, #1c1c1c);
+  --vs-surface: var(--bg-surface, #262626);
+  --vs-border: var(--border-color, #3a3a3a);
+  --vs-text: var(--text-main, #e8e8e8);
+  --vs-muted: var(--text-muted, #a0a0a0);
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  display: flex; flex-direction: column;
+  background: var(--vs-bg); color: var(--vs-text);
+  font: 13px/1.4 system-ui, sans-serif;
+}
+.bar {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  padding: 8px 14px; background: var(--vs-panel); border-bottom: 1px solid var(--vs-border);
+}
+.title { font-weight: 700; font-size: 14px; }
+.pill {
+  font-size: 11px; padding: 1px 8px; border-radius: 10px;
+  border: 1px solid var(--apk-accent); color: var(--apk-accent);
+}
+.state { margin-left: auto; font-size: 12px; }
+.layout { flex: 1; display: grid; grid-template-columns: 1fr 320px; min-height: 0; }
+.text-pane { display: flex; flex-direction: column; padding: 14px; gap: 6px; min-height: 0; }
+label { font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: var(--vs-muted); }
+textarea {
+  flex: 1; min-height: 200px; resize: none; padding: 10px;
+  background: var(--vs-surface); color: var(--vs-text);
+  border: 1px solid var(--vs-border); border-radius: 4px; font: 15px/1.5 system-ui, sans-serif;
+}
+textarea:focus, select:focus { outline: 1px solid var(--apk-accent); }
+.under-text { display: flex; justify-content: space-between; font-size: 11px; color: var(--vs-muted); }
+.controls {
+  display: flex; flex-direction: column; gap: 14px; padding: 14px; overflow-y: auto;
+  background: var(--vs-panel); border-left: 1px solid var(--vs-border);
+}
+.field { display: flex; flex-direction: column; gap: 4px; }
+.field small { color: var(--vs-muted); font-size: 11px; }
+.row { display: flex; gap: 6px; }
+select {
+  flex: 1; min-width: 0; padding: 4px 6px;
+  background: var(--vs-surface); color: var(--vs-text); border: 1px solid var(--vs-border); border-radius: 4px;
+}
+input[type=range] { accent-color: var(--apk-accent); }
+.actions { display: flex; gap: 8px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 5px 12px; border-radius: 4px; cursor: pointer; text-decoration: none; font: inherit;
+  background: var(--vs-surface); color: var(--vs-text); border: 1px solid var(--vs-border);
+}
+.btn.primary { background: var(--apk-accent); color: var(--apk-on-accent); border-color: transparent; font-weight: 600; }
+.btn.primary:hover { background: var(--apk-accent-hover); }
+.btn:disabled { opacity: .5; cursor: progress; }
+audio { width: 100%; }
+[hidden] { display: none !important; }
+@media (max-width: 720px) {
+  .layout { grid-template-columns: 1fr; }
+  .controls { border-left: 0; border-top: 1px solid var(--vs-border); }
+}
+.state, #char-count { color: var(--apk-tone); }

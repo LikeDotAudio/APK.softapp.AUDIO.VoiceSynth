@@ -1,0 +1,17 @@
+# The worker image's build context is this repository (Docker/docker-compose.yml,
+# `context: ..`). The Dockerfile COPYs only SRC/worker/; this keeps the page, the
+# vendored scripts, the docs and anything a run leaves behind off the daemon.
+.git
+.venv
+node_modules
+**/__pycache__
+**/*.pyc
+.pytest_cache
+Documentation
+SRC/tests
+vendor
+js
+css
+test
+*.onnx
+*.onnx.json

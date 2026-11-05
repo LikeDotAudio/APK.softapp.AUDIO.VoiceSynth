@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<!-- Part of the APK.audio project — http://APK.audio — made by Anthony Kuzub -->
+<!-- MIT Licence. Free, for everyone, for ever. Full text in LICENSE at the root. -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Voice Synth — APK.audio</title>
+  <link rel="stylesheet" href="./vendor/apk-contracts/apk-tokens.css">
+  <link rel="stylesheet" href="css/voiceSynth.css">
+</head>
+<body>
+  <header class="bar">
+    <span class="title">🎙️ Voice Synth</span>
+    <span class="pill">Piper · Worker-VOICE_SYNTH</span>
+    <span id="job-state" class="state" role="status" data-apk-state="pending">Connecting to the bus…</span>
+  </header>
+
+  <main class="layout">
+    <section class="text-pane">
+      <label for="text">Text — type or paste; «text in guillemets» can go to a second voice</label>
+      <textarea id="text" spellcheck="true" placeholder="Type or paste what to speak…"></textarea>
+      <div class="under-text">
+        <span id="char-count" data-apk-state="ok">0</span>
+        <span class="hint">Ctrl+Enter speaks</span>
+      </div>
+    </section>
+
+    <aside class="controls">
+      <div class="field">
+        <label for="voice">Voice</label>
+        <div class="row">
+          <select id="voice"></select>
+          <button type="button" class="btn" id="btn-voices" title="Ask the worker for its voices again">↻ Voices</button>
+        </div>
+        <small id="voice-note"></small>
+      </div>
+      <div class="field">
+        <label for="reader">«Quotes» in</label>
+        <select id="reader"><option value="">— one voice for everything —</option></select>
+      </div>
+      <div class="field">
+        <label for="length-scale">Length scale <output id="length-scale-value"></output></label>
+        <input type="range" id="length-scale" min="0.25" max="4" step="0.05" value="1">
+        <small>below 1 is faster, above 1 slower</small>
+      </div>
+      <div class="field">
+        <label for="sentence-silence">Sentence silence <output id="sentence-silence-value"></output></label>
+        <input type="range" id="sentence-silence" min="0" max="5" step="0.05" value="0.35">
+      </div>
+      <div class="actions">
+        <button type="button" class="btn primary" id="btn-speak">🗣️ Speak</button>
+        <a class="btn" id="download" hidden>⬇ Download</a>
+      </div>
+      <audio id="player" controls hidden></audio>
+      <div id="problem-slot"></div>
+    </aside>
+  </main>
+
+  <script src="./vendor/apk-contracts/apk-contracts.global.js"></script>
+  <script src="/FrontEnd/shared/apk-bus.js"></script>
+  <script src="./vendor/apk-softapp/apk-softapp.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
