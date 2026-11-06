@@ -23,7 +23,7 @@
 # ---------- the runner, from the SDK ----------
 FROM debian:bookworm-slim AS sdk
 ARG SDK=https://github.com/LikeDotAudio/APK.plugin.SDK
-ARG SDK_TAG=sdk-v2.2
+ARG SDK_TAG=sdk-v2.3
 ARG SDK_COMMIT=8eb38577c7394bc9a0cb1e56afb45ed5b00b1658
 RUN apt-get update && apt-get install -y --no-install-recommends git ca-certificates \
  && rm -rf /var/lib/apt/lists/* \
