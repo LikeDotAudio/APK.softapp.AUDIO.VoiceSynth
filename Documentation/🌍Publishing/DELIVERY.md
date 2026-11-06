@@ -13,3 +13,6 @@ How it is built, tested and shipped, and where it lands.
 | Check | `npm test`; `python3 -m unittest discover -s SRC/tests`; the self-test (`outgoing/selftest` = `engaged`, then `outgoing/selftest_run` = `self`). | By hand. |
 | Publish | `git push` to <https://github.com/LikeDotAudio/APK.softapp.AUDIO.VoiceSynth>; `.apk.scripts/deploy_all.py` pushes every submodule. | By hand. |
 | Smoke | `.apk.scripts/smoke.py` checks HEAD is on origin ([SMOKE](../%F0%9F%A7%A9Manual%20and%20Artifacts/SMOKE.md)). | By hand. |
+
+## Releases
+- **Released `2.0.0`, tag `v2.0.0`** (2026-11-05, ROAD-3452, the owner's V2) — on `sdk-v2.0` (contracts 2.0.0); every manifest says 2.0.0; GitHub release `v2.0.0`.
