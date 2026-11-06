@@ -40,7 +40,7 @@ import time
 HERE = os.path.dirname(os.path.abspath(__file__))
 CONFIG_INI = os.path.join(HERE, "config.ini")
 PLUGIN_CRATE = "apk-worker-voice-synth"
-PLUGIN_VERSION = "0.1.0"
+PLUGIN_VERSION = "2.0.0"
 JOB_QUEUE = 4
 
 
