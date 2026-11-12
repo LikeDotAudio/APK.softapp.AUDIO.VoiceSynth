@@ -14,5 +14,5 @@ The documentation for `AUDIO.VoiceSynth`, in the same lanes as the APK.audio mon
 <!-- /wiki:lanes -->
 
 <!-- wiki:smoke -->
-**Smoke test** — ❌ FAIL 1/3 since 2026-11-05 17:48 EST — [results](%F0%9F%A7%A9Manual%20and%20Artifacts/SMOKE.md)
+**Smoke test** — ✅ PASS 3/3 since 2026-11-12 00:15 EST — [results](%F0%9F%A7%A9Manual%20and%20Artifacts/SMOKE.md)
 <!-- /wiki:smoke -->
