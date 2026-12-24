@@ -8,5 +8,6 @@ How to use it and how it is built.
 | Page | What |
 |---|---|
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Architecture — AUDIO.VoiceSynth |
+| [INTERFACES.md](INTERFACES.md) | APK.softapp.AUDIO.VoiceSynth — interfaces and deployment |
 | [SMOKE.md](SMOKE.md) | Smoke test — AUDIO.VoiceSynth |
 <!-- /wiki:index -->
