@@ -77,3 +77,8 @@ mosquitto_sub -h 127.0.0.1 -t "$T/incoming/result" -C 1 &
 mosquitto_pub -h 127.0.0.1 -t "$T/outgoing/job" -m '{"job_id":"t2","text":"Hello from the bench."}'
 curl -sO http://127.0.0.1:8080/api/files/voice_synth/t2.wav
 ```
+
+## Build note
+The image takes the plugin runner from `APK.plugin.SDK`. The Dockerfile sets `SDK_TAG=sdk-v2.5` and `SDK_COMMIT` to the commit of `sdk-v2.4` (`Docker/Dockerfile:26`). The check after the clone fails, so the build stops.
+
+The file store allow-list now has the `voice_synth` prefix (root `DATABASE.server.SQL/SRC/nginx.conf`).
